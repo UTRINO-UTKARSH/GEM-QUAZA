@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GemRoute B2B – Gemstone MR Visit Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #f5f5fb;
+      --bg-alt: #ffffff;
+      --accent: #7b3fe4;
+      --accent-soft: rgba(123, 63, 228, 0.08);
+      --accent-strong: #ff7b9c;
+      --text: #1f2230;
+      --muted: #757799;
+      --danger: #e63946;
+      --border: rgba(15, 23, 42, 0.08);
+      --card-radius: 18px;
+      --shadow-soft: 0 14px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #ffffff 0, #f5f5fb 45%, #ececf6 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(255,255,255,0.94), rgba(255,255,255,0.75), transparent);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      color: #111827;
+    }
+
+    .logo-gem {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background: conic-gradient(from 120deg, #ffafbd, #ffc3a0, #c59bff, #7f7fd5, #91eae4, #ffafbd);
+      position: relative;
+      box-shadow: 0 0 18px rgba(123, 63, 228, 0.6);
+    }
+
+    .logo-gem::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 10px;
+      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.85), transparent 55%);
+      mix-blend-mode: screen;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    nav a {
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    nav a:hover {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text);
+    }
+
+    .pill-info {
+      font-size: 0.7rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.9);
+      color: var(--muted);
+    }
+
+    .visit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: border 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+      box-shadow: 0 0 0 rgba(123, 63, 228, 0);
+      color: var(--text);
+    }
+
+    .visit-btn:hover {
+      border-color: var(--accent);
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .visit-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff7b9c, #ffc3a0);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    /* HERO */
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+      gap: 32px;
+      padding: 20px 0 32px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 3vw + 1rem, 3rem);
+      line-height: 1.1;
+      margin-bottom: 12px;
+      color: #111827;
+    }
+
+    .hero-gradient {
+      background: linear-gradient(120deg, #ff7b9c, #ffb77c, #7b3fe4);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 470px;
+      margin-bottom: 16px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.9);
+      color: var(--muted);
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #16a34a;
+      margin-right: 6px;
+      display: inline-block;
+      box-shadow: 0 0 10px rgba(22,163,74,0.85);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .btn-primary {
+      border: none;
+      background: linear-gradient(135deg, #7b3fe4, #ff7b9c);
+      color: #ffffff;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      box-shadow: 0 14px 30px rgba(123, 63, 228, 0.35);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(123, 63, 228, 0.4);
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.9);
+      color: var(--muted);
+      cursor: pointer;
+      transition: border 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+
+    .hero-visual {
+      position: relative;
+      padding: 18px;
+      border-radius: 28px;
+      background: radial-gradient(circle at top, rgba(123,63,228,0.18), #ffffff);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .hero-orbit {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      border: 1px dashed rgba(123, 63, 228, 0.3);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.7;
+    }
+
+    .hero-orbit:nth-child(2) {
+      width: 190px;
+      height: 190px;
+      border-style: solid;
+      border-color: rgba(96, 165, 250, 0.4);
+    }
+
+    .gem-orb {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      margin: 40px auto 24px;
+      background: url("https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=500&q=80") center/cover no-repeat;
+      position: relative;
+      box-shadow: 0 0 40px rgba(123, 63, 228, 0.7);
+      overflow: hidden;
+    }
+
+    .gem-orb::after {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.75);
+      mix-blend-mode: screen;
+    }
+
+    .hero-visual-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .hero-visual-tag {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(148,163,184,0.5);
+    }
+
+    /* Sections */
+
+    .section {
+      margin-bottom: 28px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-size: 1.1rem;
+      color: #111827;
+    }
+
+    .section-tagline {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .card-soft {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+      padding: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-soft h3 {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: #111827;
+    }
+
+    .list-tight {
+      margin-top: 4px;
+      padding-left: 16px;
+    }
+
+    .list-tight li {
+      margin-bottom: 3px;
+    }
+
+    .usp-highlight {
+      border-left: 3px solid var(--accent-strong);
+      padding-left: 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Filters & products */
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .filter-pill {
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 0.15s ease, border 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-pill.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .product-card {
+      border-radius: var(--card-radius);
+      background: var(--bg-alt);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 10px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, border 0.15s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(15, 23, 42, 0.12);
+      border-color: rgba(123, 63, 228, 0.6);
+    }
+
+    .product-img-wrapper {
+      border-radius: 14px;
+      overflow: hidden;
+      height: 140px;
+      background: #e5e7eb;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.03);
+    }
+
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .product-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .product-category {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.6);
+      color: var(--muted);
+      background: rgba(249,250,251,0.9);
+    }
+
+    .product-details {
+      font-size: 0.76rem;
+      color: var(--muted);
+      min-height: 32px;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .product-meta2 {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .chip-city {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.6);
+      background: #f9fafb;
+    }
+
+    .chip-city span {
+      font-size: 0.7rem;
+    }
+
+    .btn-add {
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff7b9c, #ffc3a0);
+      color: #111827;
+      font-weight: 600;
+      box-shadow: 0 8px 18px rgba(248,113,113,0.35);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .btn-add:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 11px 24px rgba(248,113,113,0.5);
+    }
+
+    .btn-preview {
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 0.7rem;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .product-ctas {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* Visit drawer */
+
+    .visit-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 360px;
+      max-width: 90vw;
+      height: 100vh;
+      background: #ffffff;
+      box-shadow: -18px 0 40px rgba(15,23,42,0.15);
+      border-left: 1px solid rgba(148,163,184,0.4);
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .visit-drawer.open {
+      transform: translateX(0);
+    }
+
+    .visit-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid rgba(148,163,184,0.4);
+      background: #f9fafb;
+    }
+
+    .visit-header h3 {
+      font-size: 1rem;
+      color: #111827;
+    }
+
+    .visit-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .btn-close-visit {
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .visit-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 18px 14px;
+      font-size: 0.8rem;
+      background: #ffffff;
+    }
+
+    .visit-list {
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(148,163,184,0.3);
+      padding-bottom: 10px;
+    }
+
+    .visit-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4px 6px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(226,232,240,0.9);
+    }
+
+    .visit-item:last-child {
+      border-bottom: none;
+    }
+
+    .visit-item-name {
+      font-weight: 500;
+      font-size: 0.82rem;
+      color: #111827;
+    }
+
+    .visit-item-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .visit-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      justify-content: flex-end;
+      font-size: 0.8rem;
+    }
+
+    .qty-btn {
+      border-radius: 999px;
+      width: 20px;
+      height: 20px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .remove-btn {
+      border: none;
+      background: none;
+      color: var(--danger);
+      cursor: pointer;
+      font-size: 0.75rem;
+    }
+
+    .visit-empty {
+      text-align: center;
+      margin: 20px 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .visit-form h4 {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: #111827;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .form-field {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-bottom: 6px;
+    }
+
+    label {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      border-radius: 10px;
+      border: 1px solid rgba(148,163,184,0.7);
+      background: #ffffff;
+      padding: 7px 9px;
+      font-size: 0.8rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(123,63,228,0.12);
+    }
+
+    textarea {
+      min-height: 60px;
+      resize: vertical;
+    }
+
+    .hint {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .visit-footer {
+      padding: 10px 18px 14px;
+      border-top: 1px solid rgba(148,163,184,0.4);
+      background: #f9fafb;
+    }
+
+    .visit-footer-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+
+    .visit-footer-row strong {
+      color: #111827;
+    }
+
+    .btn-submit {
+      width: 100%;
+      margin-top: 6px;
+      border-radius: 999px;
+      padding: 9px 14px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      background: linear-gradient(135deg, #7b3fe4, #4ade80);
+      color: #ffffff;
+      box-shadow: 0 12px 25px rgba(34,197,94,0.35);
+    }
+
+    .msg {
+      font-size: 0.75rem;
+      margin-top: 5px;
+    }
+
+    .msg.error {
+      color: var(--danger);
+    }
+
+    .msg.success {
+      color: #16a34a;
+    }
+
+    /* Modal */
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 30;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(460px, 92vw);
+      border-radius: 22px;
+      background: #ffffff;
+      border: 1px solid rgba(148,163,184,0.6);
+      box-shadow: 0 25px 60px rgba(15,23,42,0.25);
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .modal-close {
+      border-radius: 999px;
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 12px;
+      align-items: flex-start;
+      margin-top: 4px;
+    }
+
+    .modal-img-wrapper {
+      border-radius: 14px;
+      overflow: hidden;
+      height: 120px;
+      background: #e5e7eb;
+    }
+
+    .modal-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-specs {
+      margin-top: 6px;
+      font-size: 0.8rem;
+    }
+
+    .modal-specs div {
+      margin-bottom: 2px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 0.82rem;
+    }
+
+    .badge-b2b {
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.7);
+      background: #f9fafb;
+      color: var(--muted);
+    }
+
+    /* Footer */
+
+    footer {
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid rgba(148,163,184,0.3);
+      text-align: center;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .hero-visual {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .page {
+        padding-inline: 12px;
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="logo">
+      <div class="logo-gem"></div>
+      <span>GEM Quaza</span>
+    </div>
+    <nav>
+      <a href="#problem">Problem</a>
+      <a href="#solution">Solution</a>
+      <a href="#catalog">Catalogue</a>
+      <span class="pill-info">No online buying – MR visit requests only</span>
+      <button class="visit-btn" id="openVisit">
+        <span>📅 Visit list</span>
+        <span class="visit-count" id="visitCount">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <h1 class="hero-title">
+          Take gemstones <span class="hero-gradient">beyond one city</span>.
+        </h1>
+        <p class="hero-subtitle">
+          A B2B platform where buyers browse gemstones online and request MR visits offline –
+          built to help local merchants expand from city-level clusters to multi-city markets.
+        </p>
+        <div class="hero-badges">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            MR-based expansion model (like pharma)
+          </div>
+          <div class="badge">Focus: city-to-city B2B growth</div>
+          <div class="badge">Data-driven, organised workflow</div>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-primary" id="scrollToCatalog">Browse B2B catalogue</button>
+          <button class="btn-ghost" id="scrollToSolution">View problem & solution</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-orbit"></div>
+        <div class="hero-orbit"></div>
+        <div class="gem-orb"></div>
+        <div class="hero-visual-footer">
+          <div class="hero-visual-tag">From city clusters to national reach</div>
+          <div style="font-size:0.75rem;">Hybrid: digital + MR on ground</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM / SOLUTION / USP -->
+    <section id="problem" class="section">
+      <div class="section-header">
+        <h2>Problem we are solving</h2>
+        <span class="section-tagline">Expansion first. Everything else supports that.</span>
+      </div>
+      <div class="two-col">
+        <div class="card-soft">
+          <h3>Market reality</h3>
+          <p>
+            The gemstone B2B market in India is largely unorganised and runs through
+            city-based clusters like Jaipur, Surat and others. Most trade depends on
+            local networks, informal negotiations and small traders.
+          </p>
+          <ul class="list-tight">
+            <li>Merchants mainly sell within their own city.</li>
+            <li>No unified structure for reaching new city-level buyers.</li>
+            <li>Non-standard pricing and scattered communication.</li>
+          </ul>
+        </div>
+        <div class="card-soft" id="solution">
+          <h3>Core problem</h3>
+          <p>
+            Because the trade is so local and unstructured, gemstone merchants find it
+            hard to expand beyond their own city. There is no simple, organised way to
+            connect with verified buyers across multiple cities in a scalable way.
+          </p>
+          <p class="usp-highlight">
+            Our platform is designed to fix this expansion barrier first, and then
+            organise everything around it.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Our model: how we address it</h2>
+        <span class="section-tagline">MR-style expansion + digital catalogue + data.</span>
+      </div>
+      <div class="two-col">
+        <div class="card-soft">
+          <h3>Solution overview</h3>
+          <p>
+            We combine a digital catalogue with a pharmacy-style MR model. Buyers do not
+            buy online directly. Instead, they:
+          </p>
+          <ul class="list-tight">
+            <li>Browse gemstone lots and parcels online.</li>
+            <li>Add items to a “Visit List”.</li>
+            <li>Submit a request for an MR visit.</li>
+          </ul>
+          <p>
+            Trained Marketing Representatives then visit buyers in their city with
+            physical samples, building trust and opening new markets for merchants.
+          </p>
+        </div>
+        <div class="card-soft">
+          <h3>Scaling, data & structure</h3>
+          <p>
+            As we operate across cities, the platform can scale and continuously collect
+            data on demand, pricing patterns and city-wise requirements.
+          </p>
+          <ul class="list-tight">
+            <li>Better visibility of what each city actually needs.</li>
+            <li>Clearer pricing benchmarks and trends over time.</li>
+            <li>More structured, transparent and organised B2B trade.</li>
+          </ul>
+          <p class="usp-highlight">
+            <strong>USP:</strong> We will be
+the only organized player in an unorganized market.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOG -->
+    <section id="catalog" class="section">
+      <div class="section-header">
+        <h2>B2B gemstone catalogue</h2>
+        <span class="section-tagline" id="productCountLabel"></span>
+      </div>
+
+      <div class="filters">
+        <button class="filter-pill active" data-filter="all">All</button>
+        <button class="filter-pill" data-filter="cluster">Jaipur / Surat lots</button>
+        <button class="filter-pill" data-filter="birthstone">Birthstone focus</button>
+        <button class="filter-pill" data-filter="parcel">Parcels & bulk</button>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>How a request works</h2>
+      </div>
+      <div class="two-col">
+        <div class="card-soft">
+          <h3>For buyers (retailers / wholesalers / exporters)</h3>
+          <ul class="list-tight">
+            <li>Browse gemstone lots from different clusters.</li>
+            <li>Add matching items to your visit list.</li>
+            <li>Fill basic business details and city.</li>
+            <li>Choose visit mode (in-person / video).</li>
+            <li>Our MR contacts you and schedules the visit.</li>
+          </ul>
+        </div>
+        <div class="card-soft">
+          <h3>For merchants / suppliers</h3>
+          <ul class="list-tight">
+            <li>Get visibility in multiple cities, not just one.</li>
+            <li>Use MR network instead of random brokers.</li>
+            <li>See aggregated demand data by city / segment.</li>
+            <li>Plan inventory and pricing more systematically.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> GemRoute B2B. Prototype front-end for MR-based gemstone expansion model.
+    </footer>
+  </main>
+</div>
+
+<!-- VISIT DRAWER -->
+<aside class="visit-drawer" id="visitDrawer">
+  <div class="visit-header">
+    <div>
+      <h3>MR visit request</h3>
+      <div class="visit-sub">Selected lots & your business details.</div>
+    </div>
+    <button class="btn-close-visit" id="closeVisit">Close</button>
+  </div>
+  <div class="visit-body">
+    <div class="visit-list" id="visitItems"></div>
+
+    <div class="visit-form">
+      <h4>Business details</h4>
+      <p class="hint">Used to route your request to the right MR & city cluster.</p>
+
+      <div class="form-field">
+        <label for="businessName">Business name *</label>
+        <input id="businessName" type="text" placeholder="e.g. Sharma Jewellers" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="city">City *</label>
+          <input id="city" type="text" placeholder="e.g. Jaipur, Surat" />
+        </div>
+        <div class="form-field">
+          <label for="role">Role *</label>
+          <select id="role">
+            <option value="">Select</option>
+            <option value="retailer">Retailer</option>
+            <option value="wholesaler">Wholesaler</option>
+            <option value="exporter">Exporter</option>
+            <option value="manufacturer">Manufacturer</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="contact">Contact number *</label>
+          <input id="contact" type="tel" placeholder="+91…" />
+        </div>
+        <div class="form-field">
+          <label for="email">Email (optional)</label>
+          <input id="email" type="email" placeholder="name@business.com" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="visitMode">Preferred visit mode *</label>
+          <select id="visitMode">
+            <option value="">Select</option>
+            <option value="in-person">In-person visit</option>
+            <option value="video">Video call with samples</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="preferredDate">Preferred date</label>
+          <input id="preferredDate" type="date" />
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="notes">Notes for MR</label>
+        <textarea id="notes" placeholder="Specific sizes, budget range, designs, etc."></textarea>
+      </div>
+
+      <div id="formMessage" class="msg"></div>
+    </div>
+  </div>
+  <div class="visit-footer">
+    <div class="visit-footer-row">
+      <span>Lots selected</span>
+      <strong id="visitLotsCount">0</strong>
+    </div>
+    <div class="visit-footer-row">
+      <span>Reference (for internal use)</span>
+      <span id="visitRef">–</span>
+    </div>
+    <button class="btn-submit" id="submitVisit">Submit visit request</button>
+  </div>
+</aside>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-backdrop" id="productModalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="modalName"></div>
+        <div style="font-size:0.75rem; color:var(--muted);" id="modalCategory"></div>
+      </div>
+      <button class="modal-close" id="modalCloseBtn">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-img-wrapper">
+        <img id="modalImg" class="modal-img" src="" alt="Gemstone preview">
+      </div>
+      <div>
+        <p id="modalDescription"></p>
+        <div class="modal-specs" id="modalSpecs"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <span class="badge-b2b" id="modalCluster"></span>
+      <button class="btn-primary" id="modalAddToVisit">Add to visit list</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Product data with image URLs
+  const products = [
+    {
+      id: 1,
+      name: "Bangkok Blue Saphire",
+      tag: "Jaipur ",
+      type: "cluster",
+      extraTag: "parcel",
+      image: "images/blue saphire.jpeg",
+      description: "Calibrated natural emerald ovals for ring manufacturing, focused on 6x4 and 7x5 mm sizes.",
+      city: "Jaipur",
+      spec: {
+        weight: "12.50 ct total",
+        size: "6x4 & 7x5 mm",
+        cut: "Oval mixed",
+        origin: "Zambia (cut in Jaipur)",
+        notes: "Ideal for repeat designs, light oiling standard."
+      }
+    },
+    {
+      id: 2,
+      name: "Sudan Ruby",
+      tag: "Surat cluster",
+      type: "cluster",
+      extraTag: "parcel",
+      image: "images/suddan ruby.jpeg ",
+      description: "Mixed lots of commercial-grade blue sapphires for price-sensitive markets.",
+      city: "Surat",
+      spec: {
+        weight: "30.00 ct parcel",
+        size: "3–5 mm mixed",
+        cut: "Round & oval",
+        origin: "Sri Lanka / Africa mix",
+        notes: "Good for bulk sourcing where exact matching is not critical."
+      }
+    },
+    {
+      id: 3,
+      name: "Coloumbain Emerald",
+      tag: "Jaipur",
+      type: "birthstone",
+      extraTag: "parcel",
+      image: "images/panna.jpeg",
+      description: "Standardised January birthstone lots designed for retail birthstone counters.",
+      city: "Jaipur",
+      spec: {
+        weight: "10.00 ct",
+        size: "4–6 mm",
+        cut: "Round brilliant",
+        origin: "India",
+        notes: "Uniform quality, repeatable supply for branding."
+      }
+    },
+    {
+      id: 4,
+      name: "Silon Yellow Saphire",
+      tag: "Birthstone program",
+      type: "birthstone",
+      extraTag: "cluster",
+      image: "images/yellow.jpeg",
+      description: "Blue-fire Ethiopian opal cabochons curated for October birthstone jewellery.",
+      city: "Jaipur",
+      spec: {
+        weight: "8.00 ct",
+        size: "8x6 & 10x8 mm",
+        cut: "Cabochon oval",
+        origin: "Ethiopia",
+        notes: "Hydrophane opals; avoid sudden temperature changes."
+      }
+    },
+    {
+      id: 5,
+      name: "Burma Pearl",
+      tag: "Multi-city compatible",
+      type: "parcel",
+      extraTag: "cluster",
+      image: "images/pearl.jpeg",
+      description: "Vibrant amethyst lots suitable for roll-out in multiple cities with consistent quality.",
+      city: "Jaipur / Hyderabad",
+      spec: {
+        weight: "20.00 ct",
+        size: "8x6 mm",
+        cut: "Oval checkerboard",
+        origin: "Brazil",
+        notes: "Designed for chains planning to expand beyond one city."
+      }
+    },
+    {
+      id: 6,
+      name: "Italian Coral",
+      tag: "Expansion-friendly",
+      type: "parcel",
+      extraTag: "cluster",
+      image: "images/coral.jpeg",
+      description: "Citrine parcels priced for Tier 2 city experiments and new store launches.",
+      city: "Indore / Nagpur",
+      spec: {
+        weight: "25.00 ct",
+        size: "9x7 mm",
+        cut: "Oval",
+        origin: "Brazil",
+        notes: "Good for testing gemstone counters in new cities."
+      }
+    },
+    {
+      id: 7,
+      name: "Cat's Eye",
+      tag: "Export-focused",
+      type: "parcel",
+      extraTag: "cluster",
+      image: "images/cat eye.jpeg",
+      description: "Mixed lot of semi-precious stones for exporters who need varied SKUs.",
+      city: "Jaipur",
+      spec: {
+        weight: "50.00 ct",
+        size: "Assorted",
+        cut: "Mixed",
+        origin: "Mixed origins",
+        notes: "Supports catalogue-style selling to overseas buyers."
+      }
+    },
+    {
+      id: 8,
+      name: "Silion Hessonite",
+      tag: "Designer/high margin",
+      type: "cluster",
+      extraTag: "parcel",
+      image: "images/hessonite.jpeg",
+      description: "Unique large stones for high-ticket designer pieces and flagship stores.",
+      city: "Jaipur",
+      spec: {
+        weight: "15.00 ct",
+        size: "Large mixed",
+        cut: "Fancy cuts",
+        origin: "Selected mines",
+        notes: "Suited for differentiation in new markets."
+      }
+    },
+    {
+      id: 9,
+      name: "Australian Opel",
+      tag: "Multi-city compatible",
+      type: "parcel",
+      extraTag: "cluster",
+      image: "images/opel.jpeg",
+      description: "Vibrant amethyst lots suitable for roll-out in multiple cities with consistent quality.",
+      city: "Jaipur / Hyderabad",
+      spec: {
+        weight: "20.00 ct",
+        size: "8x6 mm",
+        cut: "Oval checkerboard",
+        origin: "Brazil",
+        notes: "Designed for chains planning to expand beyond one city."
+      }
+    },
+      {
+      id: 10,
+      name: "Topaz",
+      tag: "Multi-city compatible",
+      type: "parcel",
+      extraTag: "cluster",
+      image: "https://5.imimg.com/data5/SELLER/Default/2025/3/498160903/CH/IW/CU/13920217/download-7-500x500.png",
+      description: "Vibrant amethyst lots suitable for roll-out in multiple cities with consistent quality.",
+      city: "Jaipur / Hyderabad",
+      spec: {
+        weight: "20.00 ct",
+        size: "8x6 mm",
+        cut: "Oval checkerboard",
+        origin: "Brazil",
+        notes: "Designed for chains planning to expand beyond one city."
+      }
+    }
+  ];
+
+  const productsGrid = document.getElementById("productsGrid");
+  const productCountLabel = document.getElementById("productCountLabel");
+  const filterButtons = document.querySelectorAll(".filter-pill");
+
+  const visitDrawer = document.getElementById("visitDrawer");
+  const openVisitBtn = document.getElementById("openVisit");
+  const closeVisitBtn = document.getElementById("closeVisit");
+  const visitItemsContainer = document.getElementById("visitItems");
+  const visitCount = document.getElementById("visitCount");
+  const visitLotsCount = document.getElementById("visitLotsCount");
+  const visitRef = document.getElementById("visitRef");
+  const submitVisitBtn = document.getElementById("submitVisit");
+  const formMessage = document.getElementById("formMessage");
+
+  const modalBackdrop = document.getElementById("productModalBackdrop");
+  const modalCloseBtn = document.getElementById("modalCloseBtn");
+  const modalName = document.getElementById("modalName");
+  const modalCategory = document.getElementById("modalCategory");
+  const modalDescription = document.getElementById("modalDescription");
+  const modalSpecs = document.getElementById("modalSpecs");
+  const modalCluster = document.getElementById("modalCluster");
+  const modalAddToVisit = document.getElementById("modalAddToVisit");
+  const modalImg = document.getElementById("modalImg");
+  let modalProductId = null;
+
+  const scrollToCatalogBtn = document.getElementById("scrollToCatalog");
+  const scrollToSolutionBtn = document.getElementById("scrollToSolution");
+
+  let currentFilter = "all";
+  const visitList = [];
+
+  function renderProducts() {
+    productsGrid.innerHTML = "";
+    const filtered = products.filter(p =>
+      currentFilter === "all" ? true :
+      currentFilter === "cluster" ? p.type === "cluster" :
+      currentFilter === "birthstone" ? p.type === "birthstone" :
+      currentFilter === "parcel" ? p.extraTag === "parcel" :
+      true
+    );
+
+    filtered.forEach(product => {
+      const card = document.createElement("article");
+      card.className = "product-card";
+      card.dataset.id = product.id;
+
+      card.innerHTML = `
+        <div class="product-img-wrapper" data-preview="${product.id}">
+          <img src="${product.image}" alt="${product.name}" class="product-img" loading="lazy">
+        </div>
+        <div class="product-meta">
+          <div class="product-name">${product.name}</div>
+          <div class="product-category">${product.tag}</div>
+        </div>
+        <p class="product-details">${product.description}</p>
+        <div class="product-footer">
+          <div class="product-meta2">
+            <div class="chip-city">
+              🌍 <span>${product.city}</span>
+            </div>
+          </div>
+          <div class="product-ctas">
+            <button class="btn-preview" data-preview="${product.id}">Preview</button>
+            <button class="btn-add" data-add="${product.id}">Add to visit</button>
+          </div>
+        </div>
+      `;
+
+      productsGrid.appendChild(card);
+    });
+
+    productCountLabel.textContent =
+      `${filtered.length} B2B lot${filtered.length !== 1 ? "s" : ""} shown`;
+
+    productsGrid.querySelectorAll("[data-preview]").forEach(el => {
+      el.addEventListener("click", event => {
+        event.stopPropagation();
+        const id = Number(el.dataset.preview);
+        openProductModal(id);
+      });
+    });
+
+    productsGrid.querySelectorAll(".btn-add").forEach(btn => {
+      btn.addEventListener("click", event => {
+        event.stopPropagation();
+        const id = Number(btn.dataset.add);
+        addToVisit(id);
+      });
+    });
+
+    productsGrid.querySelectorAll(".product-card").forEach(card => {
+      card.addEventListener("click", () => {
+        const id = Number(card.dataset.id);
+        openProductModal(id);
+      });
+    });
+  }
+
+  function updateVisitBadge() {
+    const total = visitList.reduce((sum, item) => sum + item.qty, 0);
+    visitCount.textContent = total;
+    visitLotsCount.textContent = total;
+    visitRef.textContent = total > 0
+      ? `VR-${new Date().getFullYear()}-${String(total).padStart(3, "0")}`
+      : "–";
+  }
+
+  function renderVisitList() {
+    visitItemsContainer.innerHTML = "";
+    if (visitList.length === 0) {
+      visitItemsContainer.innerHTML =
+        `<div class="visit-empty">No lots selected yet. Add gemstones from the catalogue to request an MR visit.</div>`;
+      updateVisitBadge();
+      return;
+    }
+
+    visitList.forEach(item => {
+      const product = products.find(p => p.id === item.id);
+      if (!product) return;
+
+      const div = document.createElement("div");
+      div.className = "visit-item";
+      div.innerHTML = `
+        <div>
+          <div class="visit-item-name">${product.name}</div>
+          <div class="visit-item-meta">${product.city} · ${product.tag}</div>
+        </div>
+        <div class="visit-item-actions">
+          <button class="qty-btn" data-minus="${product.id}">-</button>
+          <span>${item.qty}</span>
+          <button class="qty-btn" data-plus="${product.id}">+</button>
+          <button class="remove-btn" data-remove="${product.id}">Remove</button>
+        </div>
+      `;
+
+      visitItemsContainer.appendChild(div);
+    });
+
+    visitItemsContainer.querySelectorAll("[data-minus]").forEach(btn => {
+      btn.addEventListener("click", () => changeVisitQty(Number(btn.dataset.minus), -1));
+    });
+    visitItemsContainer.querySelectorAll("[data-plus]").forEach(btn => {
+      btn.addEventListener("click", () => changeVisitQty(Number(btn.dataset.plus), 1));
+    });
+    visitItemsContainer.querySelectorAll("[data-remove]").forEach(btn => {
+      btn.addEventListener("click", () => removeFromVisit(Number(btn.dataset.remove)));
+    });
+
+    updateVisitBadge();
+  }
+
+  function addToVisit(id) {
+    const existing = visitList.find(item => item.id === id);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      visitList.push({ id, qty: 1 });
+    }
+    renderVisitList();
+  }
+
+  function changeVisitQty(id, delta) {
+    const item = visitList.find(i => i.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) {
+      const index = visitList.findIndex(i => i.id === id);
+      if (index >= 0) visitList.splice(index, 1);
+    }
+    renderVisitList();
+  }
+
+  function removeFromVisit(id) {
+    const index = visitList.findIndex(i => i.id === id);
+    if (index >= 0) {
+      visitList.splice(index, 1);
+      renderVisitList();
+    }
+  }
+
+  function openVisitDrawer() {
+    visitDrawer.classList.add("open");
+  }
+
+  function closeVisitDrawer() {
+    visitDrawer.classList.remove("open");
+  }
+
+  function openProductModal(id) {
+    const product = products.find(p => p.id === id);
+    if (!product) return;
+
+    modalProductId = id;
+    modalName.textContent = product.name;
+    modalCategory.textContent = product.tag;
+    modalDescription.textContent = product.description;
+    modalCluster.textContent = `${product.city} · ${product.type === "birthstone" ? "Birthstone program" : "Cluster lot"}`;
+    modalImg.src = product.image;
+    modalImg.alt = product.name;
+
+    modalSpecs.innerHTML = `
+      <div><strong>Weight:</strong> ${product.spec.weight}</div>
+      <div><strong>Size:</strong> ${product.spec.size}</div>
+      <div><strong>Cut:</strong> ${product.spec.cut}</div>
+      <div><strong>Origin:</strong> ${product.spec.origin}</div>
+      <div><strong>Notes:</strong> ${product.spec.notes}</div>
+    `;
+
+    modalBackdrop.classList.add("open");
+  }
+
+  function closeProductModal() {
+    modalBackdrop.classList.remove("open");
+    modalProductId = null;
+  }
+
+  function validateForm() {
+    const businessName = document.getElementById("businessName").value.trim();
+    const city = document.getElementById("city").value.trim();
+    const role = document.getElementById("role").value;
+    const contact = document.getElementById("contact").value.trim();
+    const visitMode = document.getElementById("visitMode").value;
+
+    if (visitList.length === 0) {
+      return { ok: false, msg: "Please add at least one lot to the visit list." };
+    }
+    if (!businessName || !city || !role || !contact || !visitMode) {
+      return { ok: false, msg: "Please fill all required fields (*) before submitting." };
+    }
+    if (contact.length < 8) {
+      return { ok: false, msg: "Enter a valid contact number." };
+    }
+    return { ok: true, msg: "" };
+  }
+
+  function handleSubmitVisit() {
+    const validation = validateForm();
+    formMessage.classList.remove("error", "success");
+    if (!validation.ok) {
+      formMessage.textContent = validation.msg;
+      formMessage.classList.add("error");
+      return;
+    }
+
+    // Here you'd send data to backend via fetch() in a real app
+    formMessage.textContent = "Visit request submitted (demo). Connect this form to your backend to store and route requests.";
+    formMessage.classList.add("success");
+
+    visitList.splice(0, visitList.length);
+    renderVisitList();
+  }
+
+  // Events
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterButtons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.dataset.filter;
+      renderProducts();
+    });
+  });
+
+  openVisitBtn.addEventListener("click", () => {
+    openVisitDrawer();
+  });
+
+  closeVisitBtn.addEventListener("click", () => {
+    closeVisitDrawer();
+  });
+
+  submitVisitBtn.addEventListener("click", () => {
+    handleSubmitVisit();
+  });
+
+  scrollToCatalogBtn.addEventListener("click", () => {
+    document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+  });
+
+  scrollToSolutionBtn.addEventListener("click", () => {
+    document.getElementById("solution").scrollIntoView({ behavior: "smooth" });
+  });
+
+  modalCloseBtn.addEventListener("click", () => {
+    closeProductModal();
+  });
+
+  modalBackdrop.addEventListener("click", event => {
+    if (event.target === modalBackdrop) {
+      closeProductModal();
+    }
+  });
+
+  modalAddToVisit.addEventListener("click", () => {
+    if (modalProductId != null) {
+      addToVisit(modalProductId);
+      closeProductModal();
+      openVisitDrawer();
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeProductModal();
+      closeVisitDrawer();
+    }
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+  renderProducts();
+  renderVisitList();
+</script>
+</body>
+</html>
